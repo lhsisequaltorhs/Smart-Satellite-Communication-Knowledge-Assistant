@@ -30,5 +30,4 @@ Satellite communication involves complex physics, orbital mechanics, link budget
 ```text
 Smart-Satellite-Communication-Knowledge-Assistant/
 ├── index.html          # Main landing page with embedded Watsonx chat widget
-├── docs/               # Project presentation slides & problem statement PDF
 └── README.md           # Project documentation
