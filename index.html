@@ -1,205 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Smart Satellite Communication Knowledge Assistant</title>
-
-    <style>
-    *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-body{
-    background:#081b29;
-    color:white;
-}
-
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 8%;
-    background:#07131d;
-}
-
-.logo{
-    font-size:28px;
-    font-weight:bold;
-}
-
-nav a{
-    text-decoration:none;
-    color:white;
-    margin-left:25px;
-    transition:.3s;
-}
-
-nav a:hover{
-    color:#2ec4ff;
-}
-
-.hero{
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    height:70vh;
-
-    text-align:center;
-
-    padding:40px;
-
-    background:linear-gradient(135deg,#081b29,#0b3553);
-
-}
-
-.hero h1{
-
-    font-size:55px;
-    margin-bottom:20px;
-
-}
-
-.hero p{
-
-    width:700px;
-    max-width:90%;
-    margin:auto;
-    font-size:20px;
-    line-height:35px;
-
-}
-
-.hero button{
-
-    margin-top:35px;
-
-    padding:15px 40px;
-
-    border:none;
-
-    background:#00b4ff;
-
-    color:white;
-
-    font-size:18px;
-
-    border-radius:40px;
-
-    cursor:pointer;
-
-}
-
-.hero button:hover{
-
-    background:#0097d4;
-
-}
-
-.chatbot-section{
-
-    padding:80px 8%;
-    text-align:center;
-
-}
-
-.chatbot-section h2{
-
-    font-size:40px;
-    margin-bottom:15px;
-
-}
-
-.chatbot-section p{
-
-    margin-bottom:40px;
-
-}
-
-.topics{
-    display: inline-block;
-    text-align: left;
-    font-size: 18px;
-}
-
-footer{
-
-    margin-top:60px;
-
-    padding:20px;
-
-    text-align:center;
-
-    background:#07131d;
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06090F">
+<title>ORBITRON // SATCOM & Orbital Telemetry Assistant</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@6.0.1/dist/satellite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#06090F;--panel:#0D131F;--line:#1E293B;--cyan:#00F0FF;--amber:#F59E0B;--green:#10B981;--muted:#8291A8;--white:#E8F0FA}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -35%,#10243A 0%,var(--bg) 58%);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
+.mono{font-family:"JetBrains Mono",monospace}.panel{background:linear-gradient(145deg,rgba(13,19,31,.99),rgba(9,15,25,.99));border:1px solid var(--line);border-radius:12px}
+.eyebrow{font:600 10px "JetBrains Mono",monospace;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.status-pill{border:1px solid #145B49;background:#08271F;color:#75F0C5;border-radius:999px;padding:5px 9px;font:600 9px "JetBrains Mono",monospace;white-space:nowrap}
+.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--green)}}
+.btn{border:1px solid var(--line);background:#111B2A;color:#C8D5E6;border-radius:7px;padding:7px 10px;font:500 10px "JetBrains Mono",monospace;transition:.15s;cursor:pointer}
+.btn:hover,.btn.active{border-color:#087D8A;color:var(--cyan);background:#09232C}.btn.primary{background:#06343D;border-color:#087D8A;color:#8FFAFF}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+input,select,textarea{background:#080E18;border:1px solid #26364B;color:var(--white);border-radius:7px;padding:9px;font:12px "JetBrains Mono",monospace;min-width:0;width:100%}
+input[type=range]{padding:0;accent-color:var(--cyan);cursor:pointer}
+.metric{background:#080E18;border:1px solid #1D2A3D;border-radius:9px;padding:12px;min-width:0}.metric-value{font:600 clamp(17px,2vw,23px) "JetBrains Mono",monospace;color:#E9FAFF;white-space:nowrap}.metric-unit{font:10px "JetBrains Mono",monospace;color:#7F91A8}
+.chat-scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#26364B transparent}.bubble{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.65;overflow-wrap:anywhere}.assistant-bubble{background:#0A1421}.user-bubble{background:#0B2630;border-color:#075B67}
+.bubble h1,.bubble h2,.bubble h3{font-size:14px;color:#DFFAFF;margin:10px 0 6px}.bubble p{margin:5px 0}.bubble ul,.bubble ol{padding-left:19px}.bubble code{font-family:"JetBrains Mono",monospace;color:#7DEBF3;background:#07101A;padding:2px 4px;border-radius:4px}.bubble pre{background:#050A11;border:1px solid #24344A;padding:12px;border-radius:8px;overflow:auto}.bubble pre code{padding:0;background:transparent;color:#B7F4F7}.citation{display:inline-block;border:1px solid #155B69;background:#08242D;color:#7DEBF3;border-radius:5px;padding:3px 6px;font:10px "JetBrains Mono",monospace;margin:2px;cursor:pointer}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(430px,94vw);background:#0B1320;border-left:1px solid #284057;z-index:70;transform:translateX(105%);transition:transform .25s;padding:22px;box-shadow:-20px 0 60px #0009}.drawer.open{transform:translateX(0)}.overlay{position:fixed;inset:0;background:#0009;z-index:69;display:none}.overlay.open{display:block}
+.scanline{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.45}
+.mobile-tabs{display:none}.mobile-tab{flex:1;padding:11px 6px;border-bottom:2px solid transparent;color:#8291A8;font:600 10px "JetBrains Mono",monospace}.mobile-tab.active{color:var(--cyan);border-color:var(--cyan);background:#081720}
+#root{position:relative;z-index:5}
+@media(max-width:920px){.desktop-grid{grid-template-columns:1fr!important}.pane{min-height:650px}.header-wrap{align-items:flex-start;flex-direction:column}.header-right{width:100%;justify-content:space-between}}
+@media(max-width:640px){
+ .mobile-tabs{display:flex;position:sticky;top:0;z-index:30;background:#080E18;border-bottom:1px solid var(--line)}
+ .desktop-grid{display:block!important;padding:9px!important}.pane{display:none!important;min-height:0}.pane.mobile-active{display:flex!important}
+ .chat-scroll{height:390px!important}.header-wrap{padding:12px!important}.header-right{gap:10px}.telemetry-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .header-title{font-size:11px}.hide-mobile{display:none!important}.metric-value{font-size:17px}
 }
 </style>
 </head>
-
 <body>
+<header class="header-wrap flex flex-wrap items-center justify-between gap-4 px-5 py-3 border-b border-slate-800/90">
+ <div class="flex items-center gap-3 min-w-0">
+  <div class="w-9 h-9 rounded-lg border border-cyan-900 bg-cyan-950/40 flex items-center justify-center text-cyan-300 mono font-bold">O//</div>
+  <div class="min-w-0"><div class="header-title mono text-sm font-bold tracking-[.13em] text-white">ORBITRON <span class="text-slate-600">//</span> <span class="text-slate-300 text-xs tracking-[.06em]">SATCOM & ORBITAL TELEMETRY ASSISTANT</span></div>
+   <div class="mt-1 flex items-center gap-2"><span class="status-pill"><span class="status-dot mr-1"></span> WATSONX ORCHESTRATE: ONLINE</span><span class="eyebrow hidden sm:inline">MISSION SYSTEMS / CONTROL CONSOLE</span></div></div>
+ </div>
+ <div class="header-right flex flex-wrap items-center gap-4">
+  <div><div class="eyebrow">MISSION CLOCK</div><div id="clock" class="mono text-xs text-cyan-200">---- -- -- --:--:-- UTC</div></div>
+  <div class="hide-mobile"><div class="eyebrow">RAG KNOWLEDGE BASE</div><div class="mono text-[10px] text-emerald-300 mt-1">ISRO / ITU-R / NASA / CCSDS INDEXED</div></div>
+  <button id="tickerToggle" class="btn">PASS TICKER: <span id="tickerState" class="text-emerald-300">ON</span></button>
+ </div>
+</header>
+<div id="ticker" class="border-b border-slate-800 bg-[#080F19] px-5 py-2 flex gap-3 items-center overflow-hidden">
+ <span class="eyebrow text-amber-400 shrink-0">PASS WATCH</span><span id="tickerText" class="mono text-[10px] text-slate-300 whitespace-nowrap">ISS · fallback orbit state · Bengaluru reference station · next opportunity estimate pending</span><span class="ml-auto eyebrow shrink-0">LIVE / FALLBACK</span>
+</div>
+<nav class="mobile-tabs" aria-label="Mission console views">
+ <button class="mobile-tab active" data-mobile-tab="chatPane">01 / AI SATCOM CONSOLE</button>
+ <button class="mobile-tab" data-mobile-tab="workbenchPane">02 / RF WORKBENCH</button>
+</nav>
+<main class="desktop-grid grid gap-3 p-3" style="grid-template-columns:55fr 45fr;max-width:1800px;margin:auto">
+<!-- LEFT PANE -->
+<section id="chatPane" class="panel pane mobile-active flex flex-col min-w-0 overflow-hidden">
+ <div class="px-4 pt-4 pb-3 border-b border-slate-800">
+  <div class="flex items-center justify-between gap-2"><div><div class="eyebrow">01 / AI SATCOM CONSOLE</div><h1 class="text-base font-semibold mt-1">Engineering Dialogue <span class="text-cyan-300">_</span></h1></div><span class="status-pill">ORCHESTRATION READY</span></div>
+  <div class="mt-4"><div class="eyebrow mb-2">RAG CORPUS SCOPE</div><div id="corpusFilters" class="flex flex-wrap gap-1.5">
+   <button class="btn active" data-corpus="ALL STANDARDS">ALL STANDARDS</button><button class="btn" data-corpus="ISRO BROCHURES">ISRO BROCHURES</button><button class="btn" data-corpus="ITU RADIO REGS">ITU RADIO REGS</button><button class="btn" data-corpus="NASA SSTP">NASA SSTP</button><button class="btn" data-corpus="CCSDS">CCSDS</button>
+  </div></div>
+  <div class="mt-4"><div class="flex items-center justify-between mb-2"><div class="eyebrow">LIVE TLE TELEMETRY INJECTION</div><span class="mono text-[9px] text-slate-500">CELESTRAK GP / SGP4</span></div>
+   <div class="flex flex-wrap gap-1.5"><button class="btn" data-sat="25544" data-name="ISS">ISS [25544]</button><button class="btn" data-sat="44804" data-name="CARTOSAT-3">CARTOSAT-3 [44804]</button><button class="btn" data-sat="57254" data-name="ADITYA-L1">ADITYA-L1</button><button class="btn" data-sat="41877" data-name="RESOURCESAT-2A">RESOURCESAT-2A [41877]</button></div>
+  </div>
+  <div id="orbitalCard" class="mt-3 rounded-lg border border-cyan-900/70 bg-[#071923] p-3">
+   <div class="flex justify-between items-center gap-2"><div class="eyebrow text-cyan-300">ORBITAL STATE / <span id="satName">ISS</span></div><span id="satMode" class="mono text-[9px] text-amber-300">FALLBACK SIMULATION</span></div>
+   <div class="grid grid-cols-3 gap-3 mt-3 telemetry-grid">
+    <div><div class="eyebrow">LATITUDE</div><div id="satLat" class="mono text-xs mt-1">—</div></div><div><div class="eyebrow">LONGITUDE</div><div id="satLon" class="mono text-xs mt-1">—</div></div><div><div class="eyebrow">ALTITUDE</div><div id="satAlt" class="mono text-xs mt-1">—</div></div>
+    <div><div class="eyebrow">VELOCITY</div><div id="satVel" class="mono text-xs mt-1">—</div></div><div><div class="eyebrow">EPOCH UTC</div><div id="satEpoch" class="mono text-[10px] mt-1">—</div></div><div><div class="eyebrow">NEXT GS PASS</div><div id="satPass" class="mono text-[10px] mt-1 text-amber-300">—</div></div>
+   </div><div id="tleNote" class="text-[9px] text-slate-500 mt-3">Fallback values are illustrative, not live spacecraft telemetry. Live propagation requires a current TLE response.</div>
+  </div>
+ </div>
+ <div id="chatStream" class="chat-scroll flex-1 p-4 space-y-3" style="height:390px">
+  <div class="flex gap-2"><div class="w-7 h-7 rounded-md bg-cyan-950 border border-cyan-900 flex items-center justify-center mono text-[10px] text-cyan-300 shrink-0">AI</div><div class="bubble assistant-bubble flex-1">
+   <div class="eyebrow text-cyan-300 mb-1">ORBITRON / SYSTEM INITIALIZATION</div>
+   <p>Mission console initialized. The engineering workspace provides RF link-budget calculations, orbital-state visualization, and access to the configured watsonx Orchestrate assistant.</p>
+   <p class="text-slate-400">Select a corpus scope, inject spacecraft telemetry, or submit an engineering query. The embedded IBM assistant is available through the deployment configured below.</p>
+   <div class="mt-2"><button class="citation" data-cite="ITU-R S.1328-4" data-page="14">[ITU-R S.1328-4, p. 14]</button><button class="citation" data-cite="CCSDS 131.0-B-4" data-page="19">[CCSDS 131.0-B-4, Sec. 3.2, p. 19]</button></div>
+  </div></div>
+ </div>
+ <div class="px-4 pb-4 border-t border-slate-800 pt-3">
+  <div class="eyebrow mb-2">ENGINEERING PROMPT STARTERS</div>
+  <div class="grid sm:grid-cols-3 gap-2 mb-3">
+   <button class="btn text-left whitespace-normal leading-relaxed" data-prompt="Calculate Ka-band rain attenuation margin for a Bengaluru ground station per ITU-R P.618">Calculate Ka-band rain attenuation margin for Bengaluru per ITU-R P.618</button>
+   <button class="btn text-left whitespace-normal leading-relaxed" data-prompt="Query live TLE telemetry and next pass window for Cartosat-3 (NORAD 44804)">Query live TLE + next pass for Cartosat-3 (44804)</button>
+   <button class="btn text-left whitespace-normal leading-relaxed" data-prompt="Compare CCSDS LDPC vs. Turbo coding gain for deep-space X-band downlinks">Compare CCSDS LDPC vs. Turbo coding for X-band</button>
+  </div>
+  <div class="flex gap-2"><textarea id="promptInput" rows="2" class="flex-1 resize-none" placeholder="Enter an engineering query or request a link-budget assessment..."></textarea><button id="sendBtn" class="btn primary self-stretch px-4">TRANSMIT ↗</button></div>
+  <div class="flex justify-between mt-2"><span class="mono text-[9px] text-slate-600">ENGINEERING CONSOLE / NO COMMAND AUTHORITY</span><span class="mono text-[9px] text-slate-600">ENTER TO TRANSMIT</span></div>
+  <div class="mt-3 border-t border-slate-800 pt-3">
+   <div class="flex items-center justify-between gap-2"><div><div class="eyebrow">IBM WATSONX ORCHESTRATE</div><div class="text-[10px] text-slate-400 mt-1">Configured assistant deployment</div></div><span class="mono text-[9px] text-emerald-300">EMBED CONFIGURED</span></div>
+   <div id="root" class="mt-2 min-h-[42px]"></div>
+  </div>
+ </div>
+</section>
 
-    <header>
+<!-- RIGHT PANE -->
+<section id="workbenchPane" class="panel pane p-4 min-w-0 flex flex-col gap-4">
+ <div class="flex justify-between items-start gap-2"><div><div class="eyebrow">02 / RF & ORBITAL DYNAMICS</div><h2 class="text-base font-semibold mt-1">Link-Budget Workbench</h2></div><span class="status-pill">LIVE COMPUTE</span></div>
+ <div>
+  <div class="flex justify-between mb-2"><label class="eyebrow">ORBIT REGIME / ALTITUDE h</label><span id="altLabel" class="mono text-xs text-cyan-300">550 km</span></div>
+  <div class="grid grid-cols-4 gap-1.5 mb-3"><button class="btn active" data-alt="550">LEO<br><span class="text-[9px]">550 km</span></button><button class="btn" data-alt="600">SSO<br><span class="text-[9px]">600 km</span></button><button class="btn" data-alt="20200">MEO<br><span class="text-[9px]">20,200 km</span></button><button class="btn" data-alt="35786">GEO<br><span class="text-[9px]">35,786 km</span></button></div>
+  <input id="altitude" type="range" min="200" max="36000" step="10" value="550"><div class="flex justify-between mono text-[9px] text-slate-600 mt-1"><span>200 km</span><span>36,000 km</span></div>
+ </div>
+ <div class="grid sm:grid-cols-2 gap-4">
+  <div><div class="flex justify-between mb-2"><label class="eyebrow">ELEVATION ANGLE ε</label><span id="elevLabel" class="mono text-xs text-cyan-300">30°</span></div><input id="elevation" type="range" min="5" max="90" value="30"><div class="flex justify-between mono text-[9px] text-slate-600 mt-1"><span>5° HORIZON</span><span>90° ZENITH</span></div></div>
+  <div><label class="eyebrow block mb-2">DOWNLINK FREQUENCY BAND</label><select id="band"><option value="2.2">S-Band · 2.2 GHz</option><option value="8.4">X-Band · 8.4 GHz</option><option value="14.25">Ku-Band · 14.25 GHz</option><option value="26.5" selected>Ka-Band · 26.5 GHz</option><option value="custom">Custom frequency</option></select><input id="customFreq" type="number" min=".1" max="100" step=".01" value="26.5" class="mt-2 hidden" placeholder="Custom GHz"></div>
+ </div>
+ <div class="grid sm:grid-cols-2 gap-4">
+  <div><div class="flex justify-between mb-2"><label class="eyebrow">ANTENNA DIAMETER D</label><span id="diamLabel" class="mono text-xs text-cyan-300">3.0 m</span></div><input id="diameter" type="range" min=".6" max="13.5" step=".1" value="3"><div class="flex justify-between mono text-[9px] text-slate-600 mt-1"><span>0.6 m</span><span>13.5 m</span></div></div>
+  <div class="grid grid-cols-2 gap-2"><div><label class="eyebrow block mb-2">APERTURE η</label><input id="efficiency" type="number" min=".1" max="1" step=".01" value=".60"></div><div><label class="eyebrow block mb-2">TX POWER dBW</label><input id="txPower" type="number" step=".1" value="20"></div></div>
+ </div>
+ <div class="scanline"></div>
+ <div><div class="flex items-center justify-between mb-2"><div class="eyebrow">CALCULATED TELEMETRY / INSTANTANEOUS</div><span class="mono text-[9px] text-emerald-400">● NOMINAL MODEL</span></div>
+  <div class="grid grid-cols-2 gap-2 telemetry-grid">
+   <div class="metric"><div class="eyebrow">SLANT RANGE · d</div><div id="slant" class="metric-value mt-2">—</div><div class="metric-unit">KILOMETRES</div></div>
+   <div class="metric"><div class="eyebrow">FREE-SPACE PATH LOSS</div><div id="fspl" class="metric-value mt-2">—</div><div class="metric-unit">dB</div></div>
+   <div class="metric"><div class="eyebrow">MAX DOPPLER SHIFT</div><div id="doppler" class="metric-value mt-2">—</div><div class="metric-unit">kHz · radial-speed upper bound</div></div>
+   <div class="metric"><div class="eyebrow">RECEIVE ANTENNA GAIN</div><div id="gain" class="metric-value mt-2">—</div><div class="metric-unit">dBi</div></div>
+  </div>
+  <div class="flex justify-between items-center mt-2 px-1"><span class="eyebrow">EIRP PROXY (Ptx + GR)</span><span id="eirp" class="mono text-xs text-cyan-200">— dBW</span></div>
+ </div>
+ <div class="flex-1 min-h-[220px]">
+  <div class="flex justify-between items-center mb-2"><div class="eyebrow">ELEVATION PROFILE / PATH GEOMETRY</div><span class="mono text-[9px] text-slate-500">DUAL AXIS · 5°–90°</span></div>
+  <div class="relative h-[210px]"><canvas id="linkChart"></canvas></div>
+  <div class="flex flex-wrap gap-4 mt-2"><span class="mono text-[9px] text-cyan-300">━ FSPL (dB)</span><span class="mono text-[9px] text-amber-300">━ SLANT RANGE (km)</span><span class="mono text-[9px] text-slate-500">│ ACTIVE ELEVATION</span></div>
+ </div>
+ <button id="syncBtn" class="btn primary w-full py-3">SYNC PARAMETERS TO ORBITRON CHAT ↗</button>
+ <div class="text-[9px] leading-relaxed text-slate-600">Model assumptions: spherical Earth (Rₑ = 6,371 km), circular orbit, free-space propagation, idealized aperture gain. Doppler is a conservative v/c upper-bound estimate, not the instantaneous pass Doppler. Atmospheric, polarization, pointing, feeder, coding, and implementation losses are excluded.</div>
+</section>
+</main>
 
-        <div class="logo">
-            🚀 Satellite Communication Knowledge Assistant
-        </div>
+<div id="overlay" class="overlay"></div>
+<aside id="citationDrawer" class="drawer" aria-label="Citation source details">
+ <div class="flex justify-between items-center"><div class="eyebrow text-cyan-300">RETRIEVAL SOURCE RECORD</div><button id="closeDrawer" class="btn">CLOSE ×</button></div>
+ <h3 id="citationTitle" class="text-lg font-semibold mt-5">Reference metadata</h3>
+ <div class="mt-4 space-y-3 text-xs leading-relaxed">
+  <div><div class="eyebrow">SOURCE CLASS</div><div id="citationClass" class="mt-1 text-slate-300">Standards corpus</div></div>
+  <div><div class="eyebrow">REFERENCE</div><div id="citationRef" class="mono text-cyan-200 mt-1"></div></div>
+  <div><div class="eyebrow">PAGE / SECTION</div><div id="citationPage" class="mono text-slate-300 mt-1"></div></div>
+  <div><div class="eyebrow">EXCERPT / RETRIEVAL STATUS</div><p id="citationExcerpt" class="text-slate-300 mt-1">Citation display demonstration. A verified passage and document metadata will appear here when the indexed RAG service returns the source record.</p></div>
+  <div class="border-t border-slate-700 pt-3 text-slate-500">The sample badges are interface examples; they do not indicate that these passages have been retrieved or verified in this standalone page.</div>
+ </div>
+</aside>
 
-    </header>
+<script>
+/* Integration hooks.
+   WATSONX_ENDPOINT: optional server-side proxy for custom chat orchestration.
+   N2YO_API_KEY: intentionally blank; never place a production API key in public client code.
+   IBM watsonx Orchestrate's configured embedded assistant is loaded separately below.
+*/
+const WATSONX_ENDPOINT = "";
+const N2YO_API_KEY = "";
+const CELESTRAK_BASE = "https://celestrak.org/NORAD/elements/gp.php";
+const EARTH_RADIUS_KM = 6371, MU = 398600.44, C_KM_S = 299792.458;
+const GROUND_STATION = {name:"Bengaluru reference GS",lat:12.9716,lon:77.5946,height:0.9};
+let selectedCorpus="ALL STANDARDS",chart=null,tickerOn=true;
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+function utcClock(){$("clock").textContent=new Date().toISOString().replace("T"," ").slice(0,19)+" UTC"}
+utcClock();setInterval(utcClock,1000);
+function altitude(){return +$("altitude").value}
+function frequency(){return $("band").value==="custom"?Math.max(.1,+$("customFreq").value||.1):+$("band").value}
+function slantRange(h,deg){const e=deg*Math.PI/180,R=EARTH_RADIUS_KM;return Math.sqrt((R+h)**2-(R*Math.cos(e))**2)-R*Math.sin(e)}
+function calculate(){
+ const h=altitude(),e=+$("elevation").value,f=frequency(),D=+$("diameter").value,eta=Math.min(1,Math.max(.1,+$("efficiency").value||.6)),ptx=+$("txPower").value||0;
+ const d=slantRange(h,e),fspl=20*Math.log10(d)+20*Math.log10(f)+92.45,lambda=.299792458/f;
+ const gain=10*Math.log10(eta*Math.pow(Math.PI*D/lambda,2)),orbitalV=Math.sqrt(MU/(EARTH_RADIUS_KM+h));
+ const dopplerHz=f*1e9*(orbitalV/C_KM_S);
+ $("altLabel").textContent=fmt(h,0)+" km";$("elevLabel").textContent=e+"°";$("diamLabel").textContent=fmt(D,1)+" m";
+ $("slant").textContent=fmt(d,1);$("fspl").textContent=fmt(fspl,2);$("doppler").textContent=fmt(dopplerHz/1000,2);$("gain").textContent=fmt(gain,2);$("eirp").textContent=fmt(ptx+gain,2)+" dBW";
+ updateChart(h,f,e);return{h,e,f,D,eta,ptx,d,fspl,gain,dopplerKHz:dopplerHz/1000,orbitalV};
+}
+function updateChart(h,f,activeE){
+ if(!chart)return;const labels=[],loss=[],ranges=[];for(let a=5;a<=90;a+=5){const d=slantRange(h,a);labels.push(a);ranges.push(d);loss.push(20*Math.log10(d)+20*Math.log10(f)+92.45)}
+ const activeIndex=labels.reduce((best,a,i)=>Math.abs(a-activeE)<Math.abs(labels[best]-activeE)?i:best,0);
+ chart.data.labels=labels;chart.data.datasets[0].data=loss;chart.data.datasets[1].data=ranges;
+ chart.data.datasets[2].data=labels.map((a,i)=>i===activeIndex?loss[i]:null);chart.data.datasets[3].data=labels.map((a,i)=>i===activeIndex?ranges[i]:null);chart.update("none");
+}
+function initChart(){
+ chart=new Chart($("linkChart").getContext("2d"),{type:"line",data:{labels:[],datasets:[
+ {label:"FSPL",data:[],yAxisID:"y",borderColor:"#00F0FF",borderWidth:2,pointRadius:0,tension:.25},
+ {label:"Slant range",data:[],yAxisID:"y1",borderColor:"#F59E0B",borderWidth:1.7,pointRadius:0,tension:.25},
+ {label:"Active FSPL",data:[],yAxisID:"y",showLine:false,pointRadius:6,pointHoverRadius:7,borderColor:"#FFFFFF",backgroundColor:"#00F0FF"},
+ {label:"Active range",data:[],yAxisID:"y1",showLine:false,pointRadius:6,pointHoverRadius:7,borderColor:"#FFFFFF",backgroundColor:"#F59E0B"}
+ ],},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:"#07101A",borderColor:"#29445C",borderWidth:1,titleFont:{family:"JetBrains Mono"},bodyFont:{family:"JetBrains Mono"},callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.parsed.y,2)}`}}},scales:{
+ x:{title:{display:true,text:"Elevation angle (deg)",color:"#8291A8",font:{family:"JetBrains Mono",size:9}},ticks:{color:"#8291A8",font:{family:"JetBrains Mono",size:9}},grid:{color:"#1B2939"}},
+ y:{position:"left",title:{display:true,text:"FSPL (dB)",color:"#00F0FF",font:{size:9}},ticks:{color:"#00CBD8",font:{size:9}},grid:{color:"#1B2939"}},
+ y1:{position:"right",title:{display:true,text:"Slant range (km)",color:"#F59E0B",font:{size:9}},ticks:{color:"#F59E0B",font:{size:9}},grid:{drawOnChartArea:false}}
+ }}});
+}
+initChart();calculate();
+["altitude","elevation","diameter","efficiency","txPower","customFreq"].forEach(id=>$(id).addEventListener("input",calculate));
+$("band").addEventListener("change",()=>{$("customFreq").classList.toggle("hidden",$("band").value!=="custom");calculate()});
+document.querySelectorAll("[data-alt]").forEach(b=>b.addEventListener("click",()=>{$("altitude").value=b.dataset.alt;document.querySelectorAll("[data-alt]").forEach(x=>x.classList.toggle("active",x===b));calculate()}));
+$("tickerToggle").addEventListener("click",()=>{tickerOn=!tickerOn;$("ticker").classList.toggle("hidden",!tickerOn);$("tickerState").textContent=tickerOn?"ON":"OFF"});
+$("corpusFilters").addEventListener("click",e=>{const b=e.target.closest("[data-corpus]");if(!b)return;selectedCorpus=b.dataset.corpus;document.querySelectorAll("[data-corpus]").forEach(x=>x.classList.toggle("active",x===b))});
+function addMessage(role,content){
+ const wrap=document.createElement("div");wrap.className="flex gap-2 "+(role==="user"?"justify-end":"");
+ const avatar=document.createElement("div");avatar.className="w-7 h-7 rounded-md border flex items-center justify-center mono text-[10px] shrink-0 "+(role==="user"?"bg-slate-800 border-slate-600 text-slate-300":"bg-cyan-950 border-cyan-900 text-cyan-300");avatar.textContent=role==="user"?"YOU":"AI";
+ const bubble=document.createElement("div");bubble.className="bubble flex-1 max-w-[92%] "+(role==="user"?"user-bubble":"assistant-bubble");
+ if(role==="assistant"&&window.marked){bubble.innerHTML=marked.parse(content);bubble.querySelectorAll("pre code").forEach(code=>{const btn=document.createElement("button");btn.className="btn mt-2";btn.textContent="COPY SCRIPT";btn.addEventListener("click",()=>navigator.clipboard?.writeText(code.textContent));code.parentElement.appendChild(btn)})}else bubble.textContent=content;
+ role==="user"?wrap.append(bubble,avatar):wrap.append(avatar,bubble);$("chatStream").appendChild(wrap);
+ if(window.renderMathInElement)renderMathInElement(bubble,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false});
+ $("chatStream").scrollTop=$("chatStream").scrollHeight;
+}
+async function sendMessage(){
+ const q=$("promptInput").value.trim();if(!q)return;$("promptInput").value="";addMessage("user",q);
+ const p=calculate();let reply;
+ if(WATSONX_ENDPOINT){
+  try{const r=await fetch(WATSONX_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,corpus:selectedCorpus,telemetry:p})});if(!r.ok)throw new Error("Endpoint returned "+r.status);const data=await r.json();reply=data.answer||data.response||JSON.stringify(data)}
+  catch(err){reply=`**Backend connection unavailable.** ${err.message}\n\nLocal workbench values: slant range ${fmt(p.d,2)} km; FSPL ${fmt(p.fspl,2)} dB; receive gain ${fmt(p.gain,2)} dBi.\n\nConfigure a secure server-side endpoint. The embedded IBM assistant remains available in the Orchestrate panel below.`}
+ }else{
+  reply=`**LOCAL ENGINEERING CALCULATION / ${selectedCorpus}**\n\nActive configuration:\n- Slant range: ${fmt(p.d,2)} km\n- Free-space path loss: ${fmt(p.fspl,2)} dB\n- Receive antenna gain: ${fmt(p.gain,2)} dBi\n- Circular-orbit speed: ${fmt(p.orbitalV,3)} km/s\n- Doppler upper bound: ${fmt(p.dopplerKHz,2)} kHz\n\n**Engineering qualification:** FSPL excludes atmospheric attenuation, rain fade, polarization mismatch, pointing loss, feeder loss, implementation loss, and receiver noise temperature. Link closure also requires EIRP, G/T, bandwidth, required Eb/N₀, modulation/coding, and an availability target.\n\n_This local response is not a retrieved standards interpretation. Use the embedded watsonx Orchestrate assistant for configured agent interaction._`;
+ }
+ addMessage("assistant",reply);
+}
+$("sendBtn").addEventListener("click",sendMessage);$("promptInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{$("promptInput").value=b.dataset.prompt;sendMessage()}));
+$("syncBtn").addEventListener("click",()=>{const p=calculate();$("promptInput").value=`Assess this RF link configuration and identify missing link-budget terms. Orbit altitude: ${p.h} km; elevation: ${p.e}°; frequency: ${p.f} GHz; antenna diameter: ${p.D} m; aperture efficiency: ${p.eta}; transmit power: ${p.ptx} dBW. Calculated slant range: ${fmt(p.d,2)} km; FSPL: ${fmt(p.fspl,2)} dB; receive gain: ${fmt(p.gain,2)} dBi; Doppler upper bound: ${fmt(p.dopplerKHz,2)} kHz. Apply corpus scope ${selectedCorpus}.`;sendMessage()});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-cite]");if(!c)return;const ref=c.dataset.cite;$("citationTitle").textContent=ref;$("citationRef").textContent=ref;$("citationPage").textContent=c.dataset.page||"Not specified";$("citationClass").textContent=ref.includes("ITU")?"ITU-R radio regulations / recommendation":ref.includes("ISRO")?"ISRO spacecraft mission documentation":ref.includes("NASA")?"NASA space science / technology publication":"CCSDS technical standard";$("overlay").classList.add("open");$("citationDrawer").classList.add("open")});
+function closeDrawer(){$("overlay").classList.remove("open");$("citationDrawer").classList.remove("open")}
+$("overlay").addEventListener("click",closeDrawer);$("closeDrawer").addEventListener("click",closeDrawer);
+function fallbackSatellite(id,name){
+ const now=new Date(),h=id==="25544"?420:id==="44804"?509:id==="41877"?817:id==="57254"?600:600;
+ const coords={"25544":[18.2,73.8],"44804":[14.8,77.2],"41877":[-3.6,104.5],"57254":[0,0]},pos=coords[id]||[0,0];
+ return{name,lat:pos[0],lon:pos[1],alt:h,vel:Math.sqrt(MU/(EARTH_RADIUS_KM+h)),epoch:now.toISOString(),pass:new Date(now.getTime()+(id==="25544"?42:95)*60000).toISOString(),sim:true};
+}
+function showSatellite(s){
+ $("satName").textContent=s.name;$("satMode").textContent=s.sim?"FALLBACK SIMULATION":"CELESTRAK TLE / SGP4";$("satMode").className="mono text-[9px] "+(s.sim?"text-amber-300":"text-emerald-300");
+ $("satLat").textContent=fmt(s.lat,3)+"°";$("satLon").textContent=fmt(s.lon,3)+"°";$("satAlt").textContent=fmt(s.alt,1)+" km";$("satVel").textContent=fmt(s.vel,3)+" km/s";$("satEpoch").textContent=(s.epoch||"").replace("T"," ").slice(0,19);$("satPass").textContent=s.pass?new Date(s.pass).toISOString().slice(11,19)+" UTC":"Estimate unavailable";
+ $("tickerText").textContent=`${s.name} · ${s.sim?"FALLBACK ORBIT STATE":"CELESTRAK TLE PROPAGATION"} · Bengaluru reference station · next pass estimate ${s.pass?new Date(s.pass).toISOString().slice(11,16)+" UTC":"unavailable"}`;
+}
+async function fetchSatellite(id,name){
+ showSatellite(fallbackSatellite(id,name));$("tleNote").textContent="Fallback values are illustrative. Attempting to retrieve current public TLE data from CelesTrak.";
+ try{
+  if(!window.satellite)throw new Error("SGP4 library unavailable");
+  const response=await fetch(`${CELESTRAK_BASE}?CATNR=${encodeURIComponent(id)}&FORMAT=json`);if(!response.ok)throw new Error("CelesTrak HTTP "+response.status);
+  const payload=await response.json(),row=Array.isArray(payload)?payload[0]:payload;if(!row)throw new Error("No orbital record returned");
+  const l1=row.TLE_LINE1||row.line1,l2=row.TLE_LINE2||row.line2;if(!l1||!l2)throw new Error("TLE lines not present");
+  const satrec=satellite.twoline2satrec(l1,l2),now=new Date(),prop=satellite.propagate(satrec,now);if(!prop.position)throw new Error("SGP4 propagation failed");
+  const gmst=satellite.gstime(now),geo=satellite.eciToGeodetic(prop.position,gmst);
+  const velocity=Math.sqrt(prop.velocity.x**2+prop.velocity.y**2+prop.velocity.z**2);
+  let nextPass=null;const observer={latitude:GROUND_STATION.lat*Math.PI/180,longitude:GROUND_STATION.lon*Math.PI/180,height:GROUND_STATION.height};
+  for(let mins=1;mins<=1440;mins+=1){const t=new Date(now.getTime()+mins*60000),pv=satellite.propagate(satrec,t);if(!pv.position)continue;const gm=satellite.gstime(t),ecf=satellite.eciToEcf(pv.position,gm),look=satellite.ecfToLookAngles(observer,ecf);if(look.lookAngle.elevation>10*Math.PI/180){nextPass=t.toISOString();break}}
+  showSatellite({name,lat:satellite.degreesLat(geo.latitude),lon:satellite.degreesLong(geo.longitude),alt:geo.height,vel:velocity,epoch:row.EPOCH||now.toISOString(),pass:nextPass,sim:false});
+  $("tleNote").textContent="Live position propagated from the returned TLE using SGP4. Next pass is a coarse 1-minute-step elevation-threshold estimate for the Bengaluru reference station.";
+ }catch(err){$("tleNote").textContent="Live TLE unavailable; fallback state remains displayed. Browser CORS, network policy, or provider availability may block direct retrieval. "+err.message}
+}
+document.querySelectorAll("[data-sat]").forEach(b=>b.addEventListener("click",()=>fetchSatellite(b.dataset.sat,b.dataset.name)));
+showSatellite(fallbackSatellite("25544","ISS"));
+document.querySelectorAll("[data-mobile-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-mobile-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("mobile-active",p.id===b.dataset.mobileTab));if(chart)chart.resize()}));
+window.addEventListener("resize",()=>{if(chart)chart.resize()});
+</script>
 
-
-    <section class="hero">
-
-        <div class="hero-text">
-
-            <h1>Orbitron's to the Rescue!</h1>
-
-            <p>
-                Engineers and Students Assemble!.
-            </p>
-
-
-            <p>
-                Ask any SatCom question and have your answers instantly.
-            </p>
-
-            <p>
-                Start dropping the queries in the chat box!
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <section class="chatbot-section">
-
-        <h2>Ask Anything:</h2>
-
-        <ul class="topics">
-
-        <li>Satellite Communication</li>
-        <li>Orbital Mechanics</li>
-        <li>Antenna Design</li>
-        <li>Signal Processing</li>
-        <li>Space Missions</li>
-        <li>MATLAB Codess</li>
-        <li>Research Paper Summarization</li>
-
-        </ul>
-
-<br>
-<br>
-        <h3>
-            Click the blue button at the bottom-most right corner of the page.
-        </h3>
-
-        <script>
-  window.wxOConfiguration = {
+<!-- IBM watsonx Orchestrate deployment configuration preserved from the supplied SATCOM.html. -->
+<script>
+window.wxOConfiguration = {
     orchestrationID: "598766df26a64cf5852c4083741ea08a_15f380a0-cceb-42e6-a120-4df5d1ad0c73",
     hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
     rootElementID: "root",
@@ -209,24 +276,12 @@ footer{
         agentId: "1d94254a-22fa-48a0-b4d1-046df9f89741", 
     }
   };
-  setTimeout(function () {
-    const script = document.createElement('script');
-    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
-    script.addEventListener('load', function () {
-        wxoLoader.init();
-    });
-    document.head.appendChild(script);
-  }, 0);                     
-        </script>
-
-    </section>
-
-
-    <footer>
-
-        © 2026 AI Knowledge Assistant
-
-    </footer>
-
+setTimeout(function(){
+ const script=document.createElement("script");
+ script.src=`${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+ script.addEventListener("load",function(){wxoLoader.init()});
+ document.head.appendChild(script);
+},0);
+</script>
 </body>
 </html>
